@@ -6,7 +6,7 @@ organizationFolder('lab') {
     }
     organizations {
         gitea { // Token requires repository:read/write, user:read, and organization:read permissions
-            serverUrl('https://git.mwdle.com')
+            serverUrl('https://git.mikewad.com')
             repoOwner('lab')
             credentialsId('git-creds') // see gitcreds seed job (`jcasc/gitcreds.groovy`)
             traits {

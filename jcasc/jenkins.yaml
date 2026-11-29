@@ -54,7 +54,7 @@ jenkins:
             labelString: "ephemeral"
             mode: EXCLUSIVE
             dockerTemplateBase:
-              image: "git.mwdle.com/lab/jenkins-agent:latest"
+              image: "git.mikewad.com/lab/jenkins-agent:latest"
               pullCredentialsId: "git-creds" # Credential ID for git server credentials -- see gitcreds seed job (`jenkins/gitcreds.groovy`)
               mountsString: |-
                 type=volume,source=trivy-cache,destination=/home/jenkins/.cache/trivy
@@ -69,7 +69,7 @@ jenkins:
             labelString: "podman"
             mode: EXCLUSIVE
             dockerTemplateBase:
-              image: "git.mwdle.com/lab/jenkins-agent:latest"
+              image: "git.mikewad.com/lab/jenkins-agent:latest"
               pullCredentialsId: "git-creds" # Credential ID for git server credentials -- see gitcreds seed job (`jenkins/gitcreds.groovy`)
               environmentsString: |-
                 CONTAINER_HOST=${DOCKER_HOST}
@@ -98,12 +98,12 @@ security:
 
 unclassified:
   location:
-    url: "https://jenkins.mwdle.com/"
+    url: "https://jenkins.mikewad.com/"
     adminAddress: "${smtp_username}"
 
   bitwarden:
     cliExecutablePath: "/usr/local/bin/bw"
-    serverUrl: "https://vault.mwdle.com"
+    serverUrl: "https://vault.mikewad.com"
     apiCredentialId: "bitwarden-api-key"
     masterPasswordCredentialId: "bitwarden-master-password"
     cacheDuration: 5
@@ -114,7 +114,7 @@ unclassified:
       - credentialsId: git-creds
         displayName: scm
         manageHooks: true
-        serverUrl: "https://git.mwdle.com"
+        serverUrl: "https://git.mikewad.com"
 
   globalLibraries:
     libraries:
@@ -125,18 +125,18 @@ unclassified:
           modernSCM:
             scm:
               gitSource:
-                remote: "https://git.mwdle.com/lab/jenkins-pipelines.git" # https://github.com/mwdle/jenkins-pipelines
+                remote: "https://git.mikewad.com/lab/jenkins-pipelines.git" # https://github.com/mwdle/jenkins-pipelines
                 credentialsId: "git-creds"
                 traits:
                   - "gitBranchDiscovery"
                   - browser:
                       browser:
                         giteaBrowser:
-                          repoUrl: "https://git.mwdle.com/lab/jenkins-pipelines" # https://github.com/mwdle/jenkins-pipelines
+                          repoUrl: "https://git.mikewad.com/lab/jenkins-pipelines" # https://github.com/mwdle/jenkins-pipelines
 
   mailer:
     replyToAddress: "Jenkins <${smtp_username}>"
-    smtpHost: "heracles.mxrouting.net"
+    smtpHost: "mail.mikewad.com"
     smtpPort: 465
     useSsl: true
     authentication:
