@@ -10,7 +10,9 @@ jenkins:
           password: "${admin_password}"
           properties:
             - theme:
-                theme: "darkSystem"
+                theme:
+                  dark: "dark"
+                  light: "noOp"
 
   authorizationStrategy:
     loggedInUsersCanDoAnything:
