@@ -1,5 +1,5 @@
 [Container]
-Image=quay.io/podman/stable:v6.1.3-immutable@sha256:4cc31850c189386faca95d72988fe9573b3df06360cb65aea3ff5b17a04d0454
+Image=quay.io/podman/stable:v6.2.1-immutable@sha256:1e0371fee6f525d3cc961036a1b5bfe664a2932218aebc461f8264004f7a6896
 ContainerName=pinp
 
 # Pull from container registry via Caddy container on Jenkins network
