@@ -1,7 +1,7 @@
 bitwarden-credentials-provider:422.v4b_8597d04103
 configuration-as-code:2153.v419360f1db_66
 dark-theme:720.vb_5f22549e48a_
-docker-plugin:1337.v3ca_fd1b_b_25ef
+docker-plugin:1342.vc8ff127c2759
 job-dsl:3759.v91c1108cc4dd
 git:5.11.0
 gitea:293.vf54f803cf161
