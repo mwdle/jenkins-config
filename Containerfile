@@ -3,7 +3,7 @@ FROM docker.io/jenkins/jenkins:2.580.3-lts-jdk25@sha256:4d85f6cf5a89396479215649
 USER root
 
 # Pin the Bitwarden CLI version for the Bitwarden Credentials Provider Plugin
-ARG BW_CLI_VERSION="2026.11.1"
+ARG BW_CLI_VERSION="2026.11.2"
 
 # Download the x86 BW CLI zip file directly from GitHub releases
 RUN curl -Lso bw.zip "https://github.com/bitwarden/clients/releases/download/cli-v${BW_CLI_VERSION}/bw-oss-linux-${BW_CLI_VERSION}.zip" \
