@@ -57,7 +57,7 @@ jenkins:
             mode: EXCLUSIVE
             dockerTemplateBase:
               image: "git.mikewad.com/lab/jenkins-agent:latest"
-              pullCredentialsId: "git-creds" # Credential ID for git server credentials -- see gitcreds seed job (`jenkins/gitcreds.groovy`)
+              pullCredentialsId: "jenkins-forgejo-token"
               mountsString: |-
                 type=volume,source=trivy-cache,destination=/home/jenkins/.cache/trivy
               securityOpts:
@@ -72,7 +72,7 @@ jenkins:
             mode: EXCLUSIVE
             dockerTemplateBase:
               image: "git.mikewad.com/lab/jenkins-agent:latest"
-              pullCredentialsId: "git-creds" # Credential ID for git server credentials -- see gitcreds seed job (`jenkins/gitcreds.groovy`)
+              pullCredentialsId: "jenkins-forgejo-token"
               environmentsString: |-
                 CONTAINER_HOST=${DOCKER_HOST}
                 DOCKER_HOST=${DOCKER_HOST}
@@ -113,7 +113,7 @@ unclassified:
 
   giteaServers:
     servers:
-      - credentialsId: git-creds
+      - credentialsId: jenkins-forgejo-token
         displayName: scm
         manageHooks: true
         serverUrl: "https://git.mikewad.com"
@@ -128,7 +128,7 @@ unclassified:
             scm:
               gitSource:
                 remote: "https://git.mikewad.com/lab/jenkins-pipelines.git" # https://github.com/mwdle/jenkins-pipelines
-                credentialsId: "git-creds"
+                credentialsId: "jenkins-forgejo-token"
                 traits:
                   - "gitBranchDiscovery"
                   - browser:
@@ -161,5 +161,4 @@ unclassified:
         host: "10.89.0.0/16"
 
 jobs:
-  - file: /var/jenkins_home/jcasc/gitcreds.groovy
   - file: /var/jenkins_home/jcasc/orgfolder.groovy

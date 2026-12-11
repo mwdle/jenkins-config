@@ -9,12 +9,6 @@ quadletPipeline(
         ],
         [
             type: 'usernamePassword',
-            credentialsId: 'jenkins-forgejo-token',
-            podmanSecretPasswordName: 'jenkins_git_token',
-            podmanSecretUsernameName: 'jenkins_git_username'
-        ],
-        [
-            type: 'usernamePassword',
             credentialsId: 'Email noreply',
             podmanSecretPasswordName: 'lab_smtp_password',
             podmanSecretUsernameName: 'lab_smtp_username'
