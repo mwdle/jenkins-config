@@ -36,6 +36,7 @@ SecurityLabelType=container_engine_t
 
 HealthCmd=curl -fSs -o /dev/null http://localhost:8080/health || exit 1
 HealthStartupInterval=5s
+HealthStartPeriod=3m
 HealthStartupTimeout=5s
 HealthInterval=30s
 HealthTimeout=5s
