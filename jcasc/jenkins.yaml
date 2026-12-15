@@ -55,10 +55,14 @@ jenkins:
             remoteFs: "/home/jenkins"
             labelString: "ephemeral"
             mode: EXCLUSIVE
+            # remove anonymous volumes on container termination
+            removeVolumes: true
             dockerTemplateBase:
               image: "git.mikewad.com/lab/jenkins-agent:latest"
               pullCredentialsId: "jenkins-forgejo-token"
+              readOnlyRootfs: true
               mountsString: |-
+                type=volume,destination=/home/jenkins
                 type=volume,source=trivy-cache,destination=/home/jenkins/.cache/trivy
               securityOpts:
                 - "no-new-privileges:true"
@@ -70,13 +74,17 @@ jenkins:
             remoteFs: "/home/jenkins"
             labelString: "podman"
             mode: EXCLUSIVE
+            # remove anonymous volumes on container termination
+            removeVolumes: true
             dockerTemplateBase:
               image: "git.mikewad.com/lab/jenkins-agent:latest"
               pullCredentialsId: "jenkins-forgejo-token"
+              readOnlyRootfs: true
               environmentsString: |-
                 CONTAINER_HOST=${DOCKER_HOST}
                 DOCKER_HOST=${DOCKER_HOST}
               mountsString: |-
+                type=volume,destination=/home/jenkins
                 type=volume,source=trivy-cache,destination=/home/jenkins/.cache/trivy
                 type=bind,source=/run/podman/podman.sock,destination=/run/podman/podman.sock,readonly
               securityOpts:
