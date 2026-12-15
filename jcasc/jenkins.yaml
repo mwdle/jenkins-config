@@ -60,6 +60,7 @@ jenkins:
             dockerTemplateBase:
               image: "git.mikewad.com/lab/jenkins-agent:latest"
               pullCredentialsId: "jenkins-forgejo-token"
+              init: true
               readOnlyRootfs: true
               mountsString: |-
                 type=volume,destination=/home/jenkins
@@ -79,6 +80,7 @@ jenkins:
             dockerTemplateBase:
               image: "git.mikewad.com/lab/jenkins-agent:latest"
               pullCredentialsId: "jenkins-forgejo-token"
+              init: true
               readOnlyRootfs: true
               environmentsString: |-
                 CONTAINER_HOST=${DOCKER_HOST}
