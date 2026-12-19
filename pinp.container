@@ -25,7 +25,8 @@ AddCapability=SETGID
 AddCapability=SYS_CHROOT
 SecurityLabelType=container_engine_t
 
-# https://github.com/podman-container-tools/podman/issues/19909
+# Use bundled catatonit instead of RunInit=true because SELinux prevents `container_engine_t` from executing the host catatonit labeled `bin_t`.
+# Podman is not designed to be run as init: https://github.com/podman-container-tools/podman/issues/19909
 Exec=/usr/libexec/catatonit/catatonit -- podman system service --time=0 unix:///run/podman/podman.sock
 
 HealthCmd=podman --remote --url unix:///run/podman/podman.sock info > /dev/null || exit 1
