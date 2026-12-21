@@ -11,5 +11,5 @@ pipeline-model-definition:2.2296.vdf475b_647b_d8
 pipeline-stage-view:2.41
 pipeline-utility-steps:3.810.va_7672d206740
 generic-webhook-trigger:2.5.2
-warnings-ng:13.10513.v07e1b_1608694
+warnings-ng:13.10525.v3c72707390c8
 ws-cleanup:0.49
