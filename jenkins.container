@@ -27,7 +27,7 @@ Volume=./jcasc:/var/jenkins_home/jcasc:ro,Z
 
 ReadOnly=true
 ReadOnlyTmpfs=false
-Tmpfs=/tmp:noexec,nosuid
+Tmpfs=/tmp:noexec,nosuid,nodev
 
 UserNS=auto
 NoNewPrivileges=true
