@@ -1,5 +1,5 @@
 bitwarden-credentials-provider:422.v4b_8597d04103
-configuration-as-code:2165.vcf993974c8eb_
+configuration-as-code:2166.v72b_0b_61a_8482
 dark-theme:722.v9246cf8e6c3b_
 docker-plugin:1346.v641c1c0c8f31
 # TODO: Remove once https://github.com/jenkinsci/docker-plugin/issues/1396 is resolved
